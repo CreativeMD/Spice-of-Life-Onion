@@ -19,7 +19,7 @@
 	"item.solonion.container.open": "%s + %s to open",
 
 	"key.solonion.open_food_book": "Open Food Book",
-	"key.solonion.category": "Spice of Life Onion",
+	"key.category.solonion.category": "Spice of Life Onion",
 	
 	"gui.solonion.food_book.stats": "Overview",
 	"gui.solonion.food_book.stats.current_diversity": "Current Food Diversity",
