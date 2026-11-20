@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "solonion",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "name": "Spice of Life Onion",
     "description": "A mod designed to encourage dietary variety by rewarding the player with customizable benefits depending on how diverse their diet is.",
     "authors": [
