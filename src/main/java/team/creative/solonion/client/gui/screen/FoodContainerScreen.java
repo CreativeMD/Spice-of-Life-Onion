@@ -24,7 +24,6 @@ public class FoodContainerScreen extends AbstractContainerScreen<FoodContainer> 
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         this.extractBackground(graphics);
         super.extractRenderState(graphics);
-        this.extractRenderStateWithTooltipAndSubtitles(graphics);
     }
     
     @Override

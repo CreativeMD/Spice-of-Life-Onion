@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import team.creative.creativecore.CommonRegistry;
 import team.creative.creativecore.CommonRegistry.BoundRegistry;
+import team.creative.creativecore.CreativeCore;
 import team.creative.creativecore.ICreativeLoader;
 import team.creative.creativecore.client.CreativeCoreClient;
 import team.creative.solonion.api.FoodPlayerData;
@@ -52,6 +53,7 @@ public class SOLOnionClient {
         clientLoader.registerKeybind(OPEN_FOOD_BOOK);
         clientLoader.addScreenWidget(screen -> screen instanceof InventoryScreen s && SOLOnion.CONFIG.showButtonInInventory ? s : null, UIInventoryButton::new);
         LOADED_EARLY = true;
+        CreativeCore.loader().register(COMMON_REGISTRY);
     }
     
     public static void load(ICreativeLoader loader) {
