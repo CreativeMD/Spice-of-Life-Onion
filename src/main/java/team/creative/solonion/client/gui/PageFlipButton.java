@@ -1,8 +1,8 @@
 package team.creative.solonion.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
@@ -27,18 +27,18 @@ public final class PageFlipButton extends Button {
     }
     
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         if (!visible)
             return;
         
         int textureX = 0;
         
-        boolean isHovered = getX() <= mouseX && mouseX < getX() + width && getY() <= mouseY && mouseY < getY() + height;
+        boolean isHovered = getX() <= graphics.mouseX() && graphics.mouseX() < getX() + width && getY() <= graphics.mouseY() && graphics.mouseY() < getY() + height;
         if (isHovered)
             textureX += 23;
         
         int textureY = direction == Direction.FORWARD ? 192 : 205;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), textureX, textureY, 23, 13, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, texture, getX(), getY(), textureX, textureY, 23, 13, 256, 256);
     }
     
     public void updateState() {
@@ -51,7 +51,7 @@ public final class PageFlipButton extends Button {
     
     @Override
     public void playDownSound(SoundManager soundManager) {
-        soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+        soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
     }
     
     public enum Direction {

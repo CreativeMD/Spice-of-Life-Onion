@@ -16,15 +16,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 public abstract class UIElement {
-    public static void render(GuiGraphicsExtractor graphics, UIElement element, int mouseX, int mouseY) {
-        render(graphics, singletonList(element), mouseX, mouseY);
+    public static void render(GuiGraphicsExtractor graphics, UIElement element) {
+        render(graphics, singletonList(element));
     }
     
-    public static void render(GuiGraphicsExtractor graphics, List<UIElement> elements, int mouseX, int mouseY) {
+    public static void render(GuiGraphicsExtractor graphics, List<UIElement> elements) {
         elements.forEach(element -> element.render(graphics));
         
-        elements.stream().flatMap(UIElement::getRecursiveChildren).filter(element -> element.hasTooltip() && element.frame.contains(mouseX, mouseY)).reduce((one, two) -> two) // last element was rendered last and is thus visually on top
-                .ifPresent(element -> element.renderTooltip(graphics, mouseX, mouseY));
+        elements.stream().flatMap(UIElement::getRecursiveChildren).filter(element -> element.hasTooltip() && element.frame.contains(graphics.mouseX(), graphics.mouseY())).reduce((
+                one, two) -> two) // last element was rendered last and is thus visually on top
+                .ifPresent(element -> element.renderTooltip(graphics));
     }
     
     protected static final Minecraft mc = Minecraft.getInstance();
@@ -58,12 +59,12 @@ public abstract class UIElement {
      *            the mouse's x position
      * @param mouseY
      *            the mouse's y position */
-    protected void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void renderTooltip(GuiGraphicsExtractor graphics) {
         if (tooltip == null)
             return;
         
-        graphics.tooltip(mc.font, List.of(ClientTooltipComponent.create(Component.literal(tooltip).getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null,
-            false);
+        graphics.tooltip(mc.font, List.of(ClientTooltipComponent.create(Component.literal(tooltip).getVisualOrderText())), graphics.mouseX(), graphics.mouseY(),
+            DefaultTooltipPositioner.INSTANCE, null, 0);
     }
     
     /** Renders a tooltip at the given position.
@@ -76,11 +77,11 @@ public abstract class UIElement {
      *            the mouse's x position
      * @param mouseY
      *            the mouse's y position */
-    protected final void renderTooltip(GuiGraphicsExtractor graphics, ItemStack itemStack, List<Component> tooltip, int mouseX, int mouseY) {
+    protected final void renderTooltip(GuiGraphicsExtractor graphics, ItemStack itemStack, List<Component> tooltip) {
         assert mc.gui.screen() != null;
         
-        graphics.tooltip(mc.font, tooltip.stream().map(x -> ClientTooltipComponent.create(x.getVisualOrderText())).collect(Collectors.toList()), mouseX, mouseY,
-            DefaultTooltipPositioner.INSTANCE, null, false);
+        graphics.tooltip(mc.font, tooltip.stream().map(x -> ClientTooltipComponent.create(x.getVisualOrderText())).collect(Collectors.toList()), graphics.mouseX(), graphics
+                .mouseY(), DefaultTooltipPositioner.INSTANCE, null, 0);
     }
     
     /** calculates and sets the frame to the smallest rectangle enclosing all children's frames */

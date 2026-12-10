@@ -2,8 +2,6 @@ package team.creative.solonion.common.command;
 
 import static net.minecraft.commands.Commands.argument;
 
-import java.util.Objects;
-
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -138,7 +136,7 @@ public final class FoodListCommand {
     }
     
     public static boolean isTargetingSelf(CommandContext<CommandSourceStack> context, Player target) {
-        return target.is(Objects.requireNonNull(context.getSource().getEntity()));
+        return target == context.getSource().getEntity();
     }
     
     public static MutableComponent localizedComponent(String path, Object... args) {

@@ -57,7 +57,7 @@ public class BenefitAttribute extends Benefit<Attribute> {
     
     public BenefitAttribute(CompoundTag nbt) {
         super(BuiltInRegistries.ATTRIBUTE, nbt);
-        operation = Operation.BY_ID.apply(nbt.getIntOr("op", 0));
+        operation = Operation.values()[(nbt.getIntOr("op", 0))];
     }
     
     @Override
@@ -168,7 +168,7 @@ public class BenefitAttribute extends Benefit<Attribute> {
                 list.get().forEach(child -> {
                     Reference<Attribute> att = BuiltInRegistries.ATTRIBUTE.get(Identifier.parse(child.getStringOr("att", ""))).get();
                     if (att != null)
-                        applied.put(new AttributeHolder(att, Operation.BY_ID.apply(child.getIntOr("op", 0))), child.read("mod", AttributeModifier.CODEC).orElseThrow());
+                        applied.put(new AttributeHolder(att, Operation.values()[(child.getIntOr("op", 0))]), child.read("mod", AttributeModifier.CODEC).orElseThrow());
                 });
         }
         

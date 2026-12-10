@@ -138,17 +138,17 @@ public final class FoodBookScreen extends Screen implements PageFlipButton.Pagea
     }
     
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         //renderBackground(graphics, mouseX, mouseY, partialTicks);
         
-        UIElement.render(graphics, background, mouseX, mouseY);
+        UIElement.render(graphics, background);
         
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
         
         if (!pages.isEmpty()) { // might not be loaded yet; race condition
             // current page
-            UIElement.render(graphics, elements, mouseX, mouseY);
-            UIElement.render(graphics, pages.get(currentPageNumber), mouseX, mouseY);
+            UIElement.render(graphics, elements);
+            UIElement.render(graphics, pages.get(currentPageNumber));
         }
     }
     

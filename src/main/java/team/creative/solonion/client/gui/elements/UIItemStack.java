@@ -38,9 +38,9 @@ public class UIItemStack extends UIElement {
     }
     
     @Override
-    protected void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void renderTooltip(GuiGraphicsExtractor graphics) {
         List<Component> tooltip = itemStack.getTooltipLines(TooltipContext.of(mc.level), mc.player, mc.options.advancedItemTooltips ? ADVANCED : NORMAL);
-        graphics.tooltip(mc.font, tooltip.stream().map(x -> ClientTooltipComponent.create(x.getVisualOrderText())).collect(Collectors.toList()), mouseX, mouseY,
-            DefaultTooltipPositioner.INSTANCE, null, false);
+        graphics.tooltip(mc.font, tooltip.stream().map(x -> ClientTooltipComponent.create(x.getVisualOrderText())).collect(Collectors.toList()), graphics.mouseX(), graphics
+                .mouseY(), DefaultTooltipPositioner.INSTANCE, null, 1);
     }
 }

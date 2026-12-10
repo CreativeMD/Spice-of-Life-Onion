@@ -1,12 +1,15 @@
 package team.creative.solonion.client;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -16,6 +19,8 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import team.creative.creativecore.CommonRegistry;
+import team.creative.creativecore.CommonRegistry.BoundRegistry;
 import team.creative.creativecore.ICreativeLoader;
 import team.creative.creativecore.client.CreativeCoreClient;
 import team.creative.solonion.api.FoodPlayerData;
@@ -25,12 +30,18 @@ import team.creative.solonion.client.gui.elements.UIInventoryButton;
 import team.creative.solonion.client.gui.screen.FoodBookScreen;
 import team.creative.solonion.client.gui.screen.FoodContainerScreen;
 import team.creative.solonion.common.SOLOnion;
-import team.creative.solonion.common.item.SOLOnionItems;
+import team.creative.solonion.common.item.foodcontainer.FoodContainer;
 
 public class SOLOnionClient {
     
     public static final KeyMapping.Category SOL_CATEGORY = CreativeCoreClient.loader().registerCategory(Identifier.fromNamespaceAndPath(SOLOnion.MODID, "category"));
     public static final KeyMapping OPEN_FOOD_BOOK = new KeyMapping("key.solonion.open_food_book", InputConstants.UNKNOWN.getValue(), SOL_CATEGORY);
+    
+    public static final CommonRegistry COMMON_REGISTRY = new CommonRegistry();
+    public static final CommonRegistry.NamespacedRegistry REGISTRY = COMMON_REGISTRY.bindToNamespace(SOLOnion.MODID);
+    public static final BoundRegistry<ScreenConstructor<?, ?>> MENU_SCREENS = REGISTRY.bindToRegistry(BuiltInClientRegistries.MENU_SCREEN);
+    public static final Supplier<ScreenConstructor> FOOD_CONTAINER = MENU_SCREENS.register("food_container", () -> (type, inv,
+            com) -> new FoodContainerScreen((FoodContainer) type, inv, com));
     
     private static boolean LOADED_EARLY = false;
     
@@ -38,7 +49,6 @@ public class SOLOnionClient {
         if (LOADED_EARLY)
             return;
         var clientLoader = CreativeCoreClient.loader();
-        clientLoader.registerMenu(SOLOnionItems.FOOD_CONTAINER, FoodContainerScreen::new);
         clientLoader.registerKeybind(OPEN_FOOD_BOOK);
         clientLoader.addScreenWidget(screen -> screen instanceof InventoryScreen s && SOLOnion.CONFIG.showButtonInInventory ? s : null, UIInventoryButton::new);
         LOADED_EARLY = true;

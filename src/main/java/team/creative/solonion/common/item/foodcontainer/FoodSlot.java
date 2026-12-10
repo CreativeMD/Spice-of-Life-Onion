@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 public class FoodSlot extends Slot {
     
     public FoodSlot(Container container, int index, int xPosition, int yPosition) {
-        super(container, index, xPosition, yPosition);
+        super(container, index, xPosition, yPosition, Slot.Section.CONTAINER);
     }
     
     @Override

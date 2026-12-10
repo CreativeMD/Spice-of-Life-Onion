@@ -6,8 +6,8 @@
 package team.creative.solonion.client.gui.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,14 +21,14 @@ public class FoodContainerScreen extends AbstractContainerScreen<FoodContainer> 
     }
     
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        this.extractBackground(graphics, mouseX, mouseY, partialTicks);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-        this.extractTooltip(graphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        this.extractBackground(graphics);
+        super.extractRenderState(graphics);
+        this.extractRenderStateWithTooltipAndSubtitles(graphics);
     }
     
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         this.drawBackground(graphics, Identifier.tryBuild(SOLOnion.MODID, "textures/gui/inventory.png"));
         var h = FoodContainerItem.getContainer(menu.containerItem);
         if (h != null) {
@@ -55,11 +55,11 @@ public class FoodContainerScreen extends AbstractContainerScreen<FoodContainer> 
     protected void drawBackground(GuiGraphicsExtractor graphics, Identifier gui) {
         int relX = (this.width - this.imageWidth) / 2;
         int relY = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, gui, relX, relY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, gui, relX, relY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
     
     protected void drawSlot(GuiGraphicsExtractor graphics, int x, int y, Identifier texture, int size) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, this.leftPos + x, this.topPos + y, 0, 0, size, size, size, size);
+        graphics.blit(GuiPipeline.TEXTURED, texture, this.leftPos + x, this.topPos + y, 0, 0, size, size, size, size);
     }
     
     protected void drawSlot(GuiGraphicsExtractor graphics, int x, int y) {

@@ -9,7 +9,7 @@
 		"ItemContainerContentsAccessor"
 	],
 	"client": [
-		"AbstractRecipeBookScreenMixin",
+		"InventoryScreenMixin",
 		"ScreenAccessor"
 	],
 	"minVersion": "0.8"

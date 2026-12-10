@@ -24,11 +24,11 @@ public class UIFoodQueueItem extends UIItemStack {
     }
     
     @Override
-    protected void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void renderTooltip(GuiGraphicsExtractor graphics) {
         List<Component> tooltip = getFoodQueueTooltip();
         
-        graphics.tooltip(mc.font, tooltip.stream().map(x -> ClientTooltipComponent.create(x.getVisualOrderText())).collect(Collectors.toList()), mouseX, mouseY,
-            DefaultTooltipPositioner.INSTANCE, null, false);
+        graphics.tooltip(mc.font, tooltip.stream().map(x -> ClientTooltipComponent.create(x.getVisualOrderText())).collect(Collectors.toList()), graphics.mouseX(), graphics
+                .mouseY(), DefaultTooltipPositioner.INSTANCE, null, 0);
     }
     
     private List<Component> getFoodQueueTooltip() {

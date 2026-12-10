@@ -4,11 +4,13 @@ import java.util.function.Supplier;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import team.creative.creativecore.CommonRegistry;
 import team.creative.creativecore.CommonRegistry.BoundRegistry;
+import team.creative.creativecore.CommonRegistry.DeferredHolder;
 import team.creative.solonion.common.SOLOnion;
 import team.creative.solonion.common.item.foodcontainer.FoodContainer;
 import team.creative.solonion.common.item.foodcontainer.FoodContainerItem;
@@ -24,12 +26,8 @@ public final class SOLOnionItems {
     public static final Supplier<Item> GOLDEN_LUNCHBOX = ITEMS.registerItem("golden_lunchbox", p -> new FoodContainerItem(p, 14, "golden_lunchbox"));
     
     public static final BoundRegistry<MenuType<?>> MENU_TYPES = REGISTRY.bindToRegistry(BuiltInRegistries.MENU);
-    public static final MenuType<FoodContainer> FOOD_CONTAINER = new MenuType<>((containerId,
-            inventory) -> new FoodContainer(containerId, inventory, inventory.player), FeatureFlags.DEFAULT_FLAGS);
-    
-    static {
-        MENU_TYPES.register("food_container", () -> FOOD_CONTAINER);
-    }
+    public static final DeferredHolder<MenuType<?>, MenuType<AbstractContainerMenu>> FOOD_CONTAINER = MENU_TYPES.register("food_container", () -> new MenuType<>((containerId,
+            inventory) -> new FoodContainer(containerId, inventory, inventory.player), FeatureFlags.DEFAULT_FLAGS));
     
     public static void registerTabs(CreativeModeTab.Output output) {
         output.accept(BOOK.get());

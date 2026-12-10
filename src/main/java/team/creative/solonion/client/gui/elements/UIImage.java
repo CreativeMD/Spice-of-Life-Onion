@@ -3,7 +3,7 @@ package team.creative.solonion.client.gui.elements;
 import java.awt.Rectangle;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public class UIImage extends UIElement {
@@ -27,7 +27,7 @@ public class UIImage extends UIElement {
         int imageWidth = image.partOfTexture.width;
         int imageHeight = image.partOfTexture.height;
         
-        graphics.blit(RenderPipelines.GUI_TEXTURED, image.identifier, frame.x + (int) Math.floor((frame.width - imageWidth) / 2d), frame.y + (int) Math.floor(
+        graphics.blit(GuiPipeline.TEXTURED, image.identifier, frame.x + (int) Math.floor((frame.width - imageWidth) / 2d), frame.y + (int) Math.floor(
             (frame.height - imageHeight) / 2d), image.partOfTexture.x, image.partOfTexture.y, imageWidth, imageHeight, 256, 256);
     }
     

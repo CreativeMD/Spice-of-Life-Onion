@@ -24,7 +24,7 @@ public class FoodContainer extends AbstractContainerMenu {
     private Inventory playerInventory;
     
     public FoodContainer(int id, Inventory playerInventory, Player player) {
-        super(SOLOnionItems.FOOD_CONTAINER, id);
+        super(SOLOnionItems.FOOD_CONTAINER.value(), id);
         
         // When we hit the hotkey to open a food container, check held items first
         if (player.getMainHandItem().getItem() instanceof FoodContainerItem)
@@ -120,18 +120,18 @@ public class FoodContainer extends AbstractContainerMenu {
         return clickedStack;
     }
     
-    private int addSlotRange(Inventory handler, int index, int x, int y, int amount, int dx) {
+    private int addSlotRange(Inventory handler, int index, int x, int y, int amount, int dx, Slot.Section section) {
         for (int i = 0; i < amount; i++) {
-            addSlot(new Slot(handler, index, x, y));
+            addSlot(new Slot(handler, index, x, y, section));
             x += dx;
             index++;
         }
         return index;
     }
     
-    private int addSlotBox(Inventory handler, int index, int x, int y, int horAmount, int dx, int verAmount, int dy) {
+    private int addSlotBox(Inventory handler, int index, int x, int y, int horAmount, int dx, int verAmount, int dy, Slot.Section section) {
         for (int j = 0; j < verAmount; j++) {
-            index = addSlotRange(handler, index, x, y, horAmount, dx);
+            index = addSlotRange(handler, index, x, y, horAmount, dx, section);
             y += dy;
         }
         return index;
@@ -139,10 +139,10 @@ public class FoodContainer extends AbstractContainerMenu {
     
     protected void layoutPlayerInventorySlots(int leftCol, int topRow) {
         // Player inventory
-        addSlotBox(playerInventory, 9, leftCol, topRow, 9, 18, 3, 18);
+        addSlotBox(playerInventory, 9, leftCol, topRow, 9, 18, 3, 18, Slot.Section.INVENTORY);
         // Hotbar
         topRow += 58;
-        addSlotRange(playerInventory, 0, leftCol, topRow, 9, 18);
+        addSlotRange(playerInventory, 0, leftCol, topRow, 9, 18, Slot.Section.INVENTORY);
     }
     
     @Override
